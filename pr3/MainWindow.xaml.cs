@@ -14,6 +14,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using pr3.Pages;
 
+
 namespace pr3
 {
     /// <summary>
@@ -41,4 +42,3 @@ namespace pr3
 
     }
 }
-

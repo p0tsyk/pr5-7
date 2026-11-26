@@ -12,15 +12,16 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using pr3.Model; 
 
 namespace pr3.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для Client.xaml
-    /// </summary>
+    /// <summary> 
+    /// Логика взаимодействия для Client.xaml 
+    /// </summary> 
     public partial class Client : Page
     {
-        public Client()
+        public Client(user_account user, string role)
         {
             InitializeComponent();
         }
