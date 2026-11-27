@@ -22,16 +22,31 @@
         <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
             <TextBlock Text="Логин:"/>
             <TextBox x:Name="txbLogin" Width="200"/>
+
             <TextBlock Text="Пароль:"/>
             <PasswordBox x:Name="pswbPassword" Width="200"/>
-            <TextBlock Visibility="Collapsed" x:Name="txtBlockCaptcha" Text="Капча:"/>
+            <TextBox x:Name="txbVisiblePassword" Width="200" Visibility="Collapsed"/>
+            <CheckBox x:Name="chbShowPassword" Content="Показать пароль"
+                      HorizontalAlignment="Center" Margin="0,5,0,0"
+                      Checked="chbShowPassword_Changed" Unchecked="chbShowPassword_Changed"/>
+
+            <TextBlock Visibility="Collapsed" x:Name="txtBlockCaptcha" Text="Капча:"
+                       HorizontalAlignment="Center" Margin="0,10,0,0"/>
             <TextBox Visibility="Collapsed" x:Name="txtboxCaptcha" Width="200"/>
-            <TextBlock HorizontalAlignment="Center" Visibility="Collapsed" x:Name="txtBlockTimer"/>
+            <Button x:Name="btnRefreshCaptcha" Content="Обновить CAPTCHA" Width="200"
+                    Visibility="Collapsed" Margin="0,5,0,0" Click="btnRefreshCaptcha_Click"/>
+
+            <TextBlock x:Name="txtBlockMessage" Visibility="Collapsed" Width="240"
+                       Foreground="Red" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0"/>
+            <TextBlock HorizontalAlignment="Center" Visibility="Collapsed" x:Name="txtBlockTimer"
+                       Foreground="Red" FontWeight="Bold" TextAlignment="Center"
+                       TextWrapping="Wrap" Width="260" Margin="0,5,0,0"/>
+
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
                 <Button x:Name="btnEnterGuests" Content="Войти как гость" Margin="5" Click="btnEnterGuests_Click"/>
                 <Button x:Name="btnEnter" Content="Войти" Margin="5" Click="btnEnter_Click"/>
             </StackPanel>
-            <Button Content="Регистрация" Click="BtnToReg_Click" Margin="0,10,0,0" Height="30"/>
+            <Button x:Name="btnToReg" Content="Регистрация" Click="BtnToReg_Click" Margin="0,10,0,0" Height="30"/>
         </StackPanel>
     </Grid>
 </Page>

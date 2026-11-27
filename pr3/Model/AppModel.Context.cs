@@ -48,5 +48,17 @@ namespace pr3.Model
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<unit> unit { get; set; }
         public virtual DbSet<user_account> user_account { get; set; }
+        public virtual DbSet<LoginHistory> LoginHistory { get; set; }
+    }
+
+    // Класс сущности размещён здесь, чтобы не создавать отдельный файл модели.
+    // При повторной генерации кода из EDMX Visual Studio создаст LoginHistory.cs сама.
+    public partial class LoginHistory
+    {
+        public int Id { get; set; }
+        public string UserLogin { get; set; }
+        public System.DateTime AttemptTime { get; set; }
+        public bool IsSuccess { get; set; }
+        public string FailReason { get; set; }
     }
 }

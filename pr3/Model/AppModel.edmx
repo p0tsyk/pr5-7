@@ -221,6 +221,16 @@
           <Property Name="password_hash" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="created_at" Type="date" Nullable="false" />
         </EntityType>
+        <EntityType Name="LoginHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserLogin" Type="nvarchar" MaxLength="100" />
+          <Property Name="AttemptTime" Type="datetime" Nullable="false" />
+          <Property Name="IsSuccess" Type="bit" Nullable="false" />
+          <Property Name="FailReason" Type="nvarchar" MaxLength="255" />
+        </EntityType>
         <Association Name="FK__delivery__order___308E3499">
           <End Role="orders" Type="Self.orders" Multiplicity="1" />
           <End Role="delivery" Type="Self.delivery" Multiplicity="*" />
@@ -549,6 +559,7 @@
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="unit" EntityType="Self.unit" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="user_account" EntityType="Self.user_account" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoginHistory" EntityType="Self.LoginHistory" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK__delivery__order___308E3499" Association="Self.FK__delivery__order___308E3499">
             <End Role="orders" EntitySet="orders" />
             <End Role="delivery" EntitySet="delivery" />
@@ -921,6 +932,16 @@
           <NavigationProperty Name="client" Relationship="Self.FK_client_user_account" FromRole="user_account" ToRole="client" />
           <NavigationProperty Name="employee" Relationship="Self.FK_employee_user_account" FromRole="user_account" ToRole="employee" />
         </EntityType>
+        <EntityType Name="LoginHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserLogin" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AttemptTime" Type="DateTime" Nullable="false" />
+          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+          <Property Name="FailReason" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
         <Association Name="FK_client_user_account">
           <End Role="user_account" Type="Self.user_account" Multiplicity="1" />
           <End Role="client" Type="Self.client" Multiplicity="*" />
@@ -1249,6 +1270,7 @@
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="unit" EntityType="Self.unit" />
           <EntitySet Name="user_account" EntityType="Self.user_account" />
+          <EntitySet Name="LoginHistory" EntityType="Self.LoginHistory" />
           <AssociationSet Name="FK_client_user_account" Association="Self.FK_client_user_account">
             <End Role="user_account" EntitySet="user_account" />
             <End Role="client" EntitySet="client" />
@@ -1590,6 +1612,17 @@
                 <ScalarProperty Name="login" ColumnName="login" />
                 <ScalarProperty Name="password_hash" ColumnName="password_hash" />
                 <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoginHistory">
+            <EntityTypeMapping TypeName="MebelCenterModel.LoginHistory">
+              <MappingFragment StoreEntitySet="LoginHistory">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UserLogin" ColumnName="UserLogin" />
+                <ScalarProperty Name="AttemptTime" ColumnName="AttemptTime" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+                <ScalarProperty Name="FailReason" ColumnName="FailReason" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
